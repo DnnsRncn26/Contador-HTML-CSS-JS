@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador</title>             
+</head>
+<body> 
+
+    <h1>Mi Primer Contador</h1>
+    <p id = "contar">0</p>
+    <button id="btnSumar">Sumar</button>     
+    <button id="btnRestar">Restar</button>
+
+    <script>
+        let contador = 0;      
+        let textoContador = document.getElementById("contar");
+        let botonSumar = document.getElementById("btnSumar");
+        let botonRestar = document.getElementById("btnRestar");
+        botonSumar.addEventListener ("click", function () {
+            contador++;
+            textoContador.textContent = contador;
+        });
+        botonRestar.addEventListener ("click", function(){
+            contador--;
+            textoContador.textContent = contador;
+            if (contador >=10)
+        });
+
+
+
+    </script>
+    
+</body>
+</html>
