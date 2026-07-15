@@ -7,29 +7,27 @@
 </head>
 <body> 
 
-    <h1>Mi Primer Contador</h1>
-    <p id = "contar">0</p>
-    <button id="btnSumar">Sumar</button>     
+    <h1>Mi Primer Contador</h1>                <!--aqui muestra el titulo de la pagina web-->
+    <p id = "contar">0</p>                     <!--este es el valor inicial del contador, se le asigna un nombre ejm"contar" para encontrarlo en JS-->
+    <button id="btnSumar">Sumar</button>        <!--boton para aumentar el contador-->
     <button id="btnRestar">Restar</button>
 
     <script>
-        let contador = 0;      
-        let textoContador = document.getElementById("contar");
-        let botonSumar = document.getElementById("btnSumar");
+        let contador = 0;                                            //aqui guardo el valor actual que tiene el contador, guarda el número que se muetra en la pantalla--> 
+        let textoContador = document.getElementById("contar");       
+        let botonSumar = document.getElementById("btnSumar");        //se busca el boton sumar usando su id
         let botonRestar = document.getElementById("btnRestar");
         botonSumar.addEventListener ("click", function () {
             contador++;
             textoContador.textContent = contador;
+            if (contador >=10) {
+                textoContador.style.color = "pink";
+            };
         });
-        botonRestar.addEventListener ("click", function(){
+        botonRestar.addEventListener ("click", function(){         //el evento es click, como decir cuando alguien haga click en boton sumar aumenta a 1, se llama evento porque es algo que sucede en la paginaweb-->
             contador--;
             textoContador.textContent = contador;
-            if (contador >=10)
         });
-
-
-
     </script>
-    
 </body>
 </html>
