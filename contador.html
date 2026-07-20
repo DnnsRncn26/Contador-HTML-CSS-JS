@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contador</title>             
+    <title>Contador</title>
+    <style>
+        body{
+            background-color:pink;
+        }
+    </style>             
 </head>
 <body> 
 
@@ -11,21 +16,27 @@
     <p id = "contar">0</p>                     <!--este es el valor inicial del contador, se le asigna un nombre ejm"contar" para encontrarlo en JS-->
     <button id="btnSumar">Sumar</button>        <!--boton para aumentar el contador-->
     <button id="btnRestar">Restar</button>
+    <button id="btnReiniciar">Reiniciar</button>
 
     <script>
         let contador = 0;                                            //aqui guardo el valor actual que tiene el contador, guarda el número que se muetra en la pantalla--> 
-        let textoContador = document.getElementById("contar");       
+        let textoContador = document.getElementById("contar");        //el getElementById nos sirve para buscar desde Javascript un elemento de HTML usando el ID
         let botonSumar = document.getElementById("btnSumar");        //se busca el boton sumar usando su id
         let botonRestar = document.getElementById("btnRestar");
-        botonSumar.addEventListener ("click", function () {
+        let botonReiniciar = document.getElementById("btnReiniciar");
+        botonSumar.addEventListener ("click", function () {                  // el addEventListener sirve para detectar cuando el usuario hace click en el boton de sumar, o restar o reiniciar
             contador++;
             textoContador.textContent = contador;
             if (contador >=10) {
-                textoContador.style.color = "pink";
+                textoContador.style.color = "yellow";
             };
         });
         botonRestar.addEventListener ("click", function(){         //el evento es click, como decir cuando alguien haga click en boton sumar aumenta a 1, se llama evento porque es algo que sucede en la paginaweb-->
             contador--;
+            textoContador.textContent = contador;
+        });
+        botonReiniciar.addEventListener ("click", function (){
+            contador = 0;
             textoContador.textContent = contador;
         });
     </script>
